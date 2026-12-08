@@ -1,0 +1,123 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The integers $n,k$ satisfy $n\\ge 6$ and $3\\le k\\le n-2$.",
+      "id": "size-range",
+      "lean_fragment": "∀ m k : ℕ, 3 ≤ k → k ≤ m + 6 - 2 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Distinct vertices are adjacent in $C_n^2$ when their shortest-path distance in $C_n$ is at most two.",
+      "id": "square-adjacency",
+      "lean_fragment": "Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph (m + 6)).edist x y ≤ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "write $e(U)$ for the number of undirected edges in $C_n^2$ with both endpoints in $U$.",
+      "id": "induced-edge-count",
+      "lean_fragment": "(((vasilevCycleSquare m).induce (U : Set (Fin (m + 6)))).edgeFinset).card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum of $e(U)$ over all such $U$ is $2k-3$",
+      "id": "maximum-attainment",
+      "lean_fragment": "∃ U : Finset (Fin (m + 6)), U.card = k ∧ vasilevCycleSquareEdgeCount U = 2 * k - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the maximum of $e(U)$ over all such $U$ is $2k-3$",
+      "id": "maximum-upper-bound",
+      "lean_fragment": "vasilevCycleSquareEdgeCount U ≤ 2 * k - 3",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$e(U)=2k-3$ holds exactly in the following cases.",
+      "id": "equality-equivalence",
+      "lean_fragment": "vasilevCycleSquareEdgeCount U = 2 * k - 3 ↔ vasilevCycleSquareMaximizerShape U",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The set $U$ consists of $k$ cyclically consecutive vertices.",
+      "id": "cyclic-interval",
+      "lean_fragment": "∀ i : Fin (m + 6), a + i ∈ U ↔ i.val < U.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We have $k=n-2$ and the two vertices outside $U$ are at distance two in $C_n$.",
+      "id": "distance-two-omitted-pair",
+      "lean_fragment": "Uᶜ = {x, y} ∧ (SimpleGraph.cycleGraph (m + 6)).edist x y = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "We have $n=6$ and $k=3$, and $U$ is one of the two alternating triples.",
+      "id": "alternating-triple",
+      "lean_fragment": "∃ a : Fin (m + 6), U = {a, a + 2, a + 4}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
+  "reading": {
+    "en": {
+      "contribution": "For the square with n≥6 and 3≤k≤n−2, the Lean proposition specifies the sharp maximum and classifies every set attaining it. The same range includes the distance-two omitted pair and the two alternating triples.",
+      "credit": "Kristiyan Vasilev posed the general question and showed that intervals attain the maximum in Theorem 1 of arXiv:2601.06912v1. The proceedings version, printed p. 79, credits the parallel interval result of Makai, Pasch, Petrova and Schiller. TrureTuring proves the stated square classification and attainment at commit 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+      "motivation": "Vasilev asks which vertex sets maximize the number of internal edges in a cycle power. A six-cycle alternating triple shows that a maximizing set can be nonconsecutive.",
+      "statement": "For a $k$-vertex subset $U$ of $C_n$, write $e(U)$ for the number of undirected edges in $C_n^2$ with both endpoints in $U$. Prove that the maximum of $e(U)$ over all such $U$ is $2k-3$ and that $e(U)=2k-3$ holds exactly in the following cases.\n\n1. The set $U$ consists of $k$ cyclically consecutive vertices.\n2. We have $k=n-2$ and the two vertices outside $U$ are at distance two in $C_n$.\n3. We have $n=6$ and $k=3$, and $U$ is one of the two alternating triples.",
+      "title": "Vasilev’s classification question for induced-edge maximizers in the square of a cycle"
+    },
+    "zh": {
+      "contribution": "Lean 题面刻画 n≥6、3≤k≤n−2 时圈平方的最大诱导边数及全部取等集合。取等集合包括循环区间、遗漏两个原圈距离为二的顶点的补集，以及六圈的两个交错三元组。",
+      "credit": "Kristiyan Vasilev 在 arXiv:2601.06912v1 提出一般分类问题，在定理 1 证明区间取到最优值。会议论文印刷第 79 页的注 1 另记 Makai、Pasch、Petrova 和 Schiller 的平行区间结果。TrureTuring 在固定提交 319003fd4fb142c40fd66dcc33ac1295944461b1 证明本题的圈平方分类及可达性。",
+      "motivation": "Vasilev 提问哪些大小固定的顶点集在圈幂中诱导最多的边。六圈的交错三元组说明，取等集合也可以沿圈分成多段。",
+      "statement": "任取一个 $k$ 元顶点集 $U$，其顶点均属于 $C_n$。记 $e(U)$ 为 $C_n^2$ 中两个端点均属于 $U$ 的无向边数。证明 $e(U)$ 在所有这样的 $U$ 中的最大值为 $2k-3$，且 $e(U)=2k-3$ 当且仅当以下三种情形之一成立。\n\n1. $U$ 由沿圈连续的 $k$ 个顶点组成。\n2. $k=n-2$，且 $U$ 外的两个顶点在 $C_n$ 中的距离为二。\n3. $n=6$、$k=3$，且 $U$ 是两个交错三元组之一。",
+      "title": "Vasilev 的圈平方诱导边数最大化分类问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-115911-2458-VasilevCycleSquareInteriorMaximizers",
+  "review_scope": {
+    "boundary_cases": "The ranges include n=6, k=3 and k=n−2. The omitted pair has distance two in the original cycle. For k=n−2 the interval count is direct, since Corollary 3 assumes k+s<n.",
+    "correspondence": {
+      "conclusion": "The maximum is attained and equals 2k−3. Every maximizing U is a cyclic interval, an admissible complement of a distance-two pair, or an alternating triple on the six-cycle, and each such set maximizes.",
+      "correspondence": "The frozen English and Chinese publication text agree in graph definition, size range, edge-count convention and all three equality cases. The Lean existential gives attainment and its universal conjunct includes the bound and an iff for the exact disjunction.",
+      "definitions": "The base graph is a cycle on residues. Its square joins distinct vertices at base distance at most two. The finite induced undirected edge set implements e(U).",
+      "hypotheses": "Exactly s=2, n≥6 and 3≤k≤n−2, with U a k-subset of the cycle residues. The Lean indices are n=m+6 and k.",
+      "reviewer": "site-review-YarcyxFzbom0cEb7pDmI-N0tAC0KYu1R4p6k0_LD4sw",
+      "scope": "This is the square specialization in the fixed TrureTuring dossier. The same research question also led to distinct cube and fourth-power entries, with different size conditions and equality cases.",
+      "source_statement": "Kristiyan Vasilev, arXiv:2601.06912v1 §1 p. 2, paragraph at #S1.p4.1, poses the general classification and gives U={1,3,5} for n=6,s=2,k=3. Theorem 1 on p. 1 establishes interval optimality. The proceedings version DOI 10.55630/mem.2026.55.078-084 has both on printed p. 79."
+    },
+    "dependencies": "Vasilev's Theorem 1, the explicit interval edge count, Mathlib cycle distances and finite undirected edge sets, and TrureTuring CycleSquareIsoperimetry.classification and .attains_bound at the pinned revision.",
+    "domains": "All natural m, natural k in the prescribed interval, and finite subsets of Fin (m+6), whose addition represents the residues modulo the cycle length.",
+    "nonvacuity": "For every admissible pair the initial length-k interval attains the bound. At n=6 both exceptional shapes have witnesses at k=3 and k=4 respectively.",
+    "preparer": "site-publication-ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
+    "reviewer": "site-review-YarcyxFzbom0cEb7pDmI-N0tAC0KYu1R4p6k0_LD4sw",
+    "source_sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219",
+    "target_digest": "ea4ec54393c727006ecaccb723dcee48915672fe74390ac5edbc7ea0101c1172"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Kristiyan Vasilev"
+    ],
+    "locator": "arXiv:2601.06912v1, §1, p. 2, paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”. The square specialization here is s = 2, n ≥ 6 and 3 ≤ k ≤ n − 2.",
+    "path": "README.md",
+    "prior_credit": "Kristiyan Vasilev posed the general classification question, proved interval optimality in Theorem 1 and exhibited the alternating triple at (n,s,k) = (6,2,3). In the present range, an interval has k − 1 edges of step one and k − 2 edges of step two, so Theorem 1 gives the maximum 2k − 3. TrureTuring proves the full equality classification and attainment in this square specialization in CycleSquareIsoperimetry.classification and CycleSquareIsoperimetry.attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+    "revision": "ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
+    "sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219"
+  },
+  "source_digest": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219",
+  "sources": {
+    "README.md": {
+      "sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.Combinatorics.SimpleGraph.CycleGraph\nimport Mathlib.Combinatorics.SimpleGraph.Metric\nimport Mathlib.Combinatorics.SimpleGraph.Finite\nimport Mathlib.Algebra.Group.Fin.Basic\n\n/-- The square of the cycle on `m + 6` vertices. -/\nnoncomputable def vasilevCycleSquare (m : ℕ) : SimpleGraph (Fin (m + 6)) where\n  Adj x y := x ≠ y ∧ (SimpleGraph.cycleGraph (m + 6)).edist x y ≤ 2\n  symm.symm x y h :=\n    ⟨h.1.symm, by simpa only [SimpleGraph.edist_comm] using h.2⟩\n  loopless.irrefl _ h := h.1 rfl\n\n/-- The induced undirected edges are counted once each. -/\nnoncomputable def vasilevCycleSquareEdgeCount {m : ℕ}\n    (U : Finset (Fin (m + 6))) : ℕ := by\n  classical\n  exact (((vasilevCycleSquare m).induce (U : Set (Fin (m + 6)))).edgeFinset).card\n\n/-- The three shapes of maximizers in the range under consideration. -/\ndef vasilevCycleSquareMaximizerShape {m : ℕ} (U : Finset (Fin (m + 6))) : Prop :=\n  (∃ a : Fin (m + 6), ∀ i : Fin (m + 6), a + i ∈ U ↔ i.val < U.card) ∨\n  (U.card = m + 6 - 2 ∧\n    ∃ x y : Fin (m + 6), Uᶜ = {x, y} ∧ (SimpleGraph.cycleGraph (m + 6)).edist x y = 2) ∨\n  (m + 6 = 6 ∧ U.card = 3 ∧\n    ∃ a : Fin (m + 6), U = {a, a + 2, a + 4})\n\n/-- For every n = m + 6 and 3 ≤ k ≤ n - 2, the sharp bound and all equality cases. -/\ndef wishpool_target_prop : Prop :=\n  ∀ m k : ℕ, 3 ≤ k → k ≤ m + 6 - 2 →\n    (∃ U : Finset (Fin (m + 6)), U.card = k ∧ vasilevCycleSquareEdgeCount U = 2 * k - 3) ∧\n    (∀ U : Finset (Fin (m + 6)), U.card = k →\n      vasilevCycleSquareEdgeCount U ≤ 2 * k - 3 ∧\n        (vasilevCycleSquareEdgeCount U = 2 * k - 3 ↔ vasilevCycleSquareMaximizerShape U))\n",
+    "state": "preparing",
+    "target_digest": "ea4ec54393c727006ecaccb723dcee48915672fe74390ac5edbc7ea0101c1172"
+  },
+  "target_id": "proposition"
+}

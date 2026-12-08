@@ -9,5 +9,33 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-115911-2458-VasilevCycleSquareInteriorMaximizers",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a $k$-vertex subset $U$ of $C_n$, write $e(U)$ for the number of undirected edges in $C_n^2$ with both endpoints in $U$. Prove that the maximum of $e(U)$ over all such $U$ is $2k-3$ and that $e(U)=2k-3$ holds exactly in the following cases.\n\n1. The set $U$ consists of $k$ cyclically consecutive vertices.\n2. We have $k=n-2$ and the two vertices outside $U$ are at distance two in $C_n$.\n3. We have $n=6$ and $k=3$, and $U$ is one of the two alternating triples.",
+          "title": "Vasilev’s classification question for induced-edge maximizers in the square of a cycle",
+          "value": "The classification identifies every optimizer in the square of a cycle and gives the exact conditions under which multiple runs of selected vertices along the base cycle attain the same edge count as an interval."
+        },
+        "zh": {
+          "statement": "任取一个 $k$ 元顶点集 $U$，其顶点均属于 $C_n$。记 $e(U)$ 为 $C_n^2$ 中两个端点均属于 $U$ 的无向边数。证明 $e(U)$ 在所有这样的 $U$ 中的最大值为 $2k-3$，且 $e(U)=2k-3$ 当且仅当以下三种情形之一成立。\n\n1. $U$ 由沿圈连续的 $k$ 个顶点组成。\n2. $k=n-2$，且 $U$ 外的两个顶点在 $C_n$ 中的距离为二。\n3. $n=6$、$k=3$，且 $U$ 是两个交错三元组之一。",
+          "title": "Vasilev 的圈平方诱导边数最大化分类问题",
+          "value": "该分类确定圈平方在指定范围内的全部最优顶点集，并刻画所选顶点沿圈分成多段时仍能达到连续区间边数的条件。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Kristiyan Vasilev"
+        ],
+        "locator": "arXiv:2601.06912v1, §1, p. 2, paragraph beginning “Note that Theorem 1 does not provide the classification of maximizers”. The square specialization here is s = 2, n ≥ 6 and 3 ≤ k ≤ n − 2.",
+        "path": "README.md",
+        "prior_credit": "Kristiyan Vasilev posed the general classification question, proved interval optimality in Theorem 1 and exhibited the alternating triple at (n,s,k) = (6,2,3). In the present range, an interval has k − 1 edges of step one and k − 2 edges of step two, so Theorem 1 gives the maximum 2k − 3. TrureTuring proves the full equality classification and attainment in this square specialization in CycleSquareIsoperimetry.classification and CycleSquareIsoperimetry.attains_bound at 319003fd4fb142c40fd66dcc33ac1295944461b1.",
+        "revision": "ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
+        "sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219"
+      },
+      "state": "preparing",
+      "target_digest": "ea4ec54393c727006ecaccb723dcee48915672fe74390ac5edbc7ea0101c1172"
+    }
+  }
 }

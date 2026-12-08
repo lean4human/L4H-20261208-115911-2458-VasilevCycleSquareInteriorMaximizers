@@ -24,6 +24,30 @@
           "value": "该分类确定圈平方在指定范围内的全部最优顶点集，并刻画所选顶点沿圈分成多段时仍能达到连续区间边数的条件。"
         }
       },
+      "review": {
+        "boundary_cases": "The ranges include n=6, k=3 and k=n−2. The omitted pair has distance two in the original cycle. For k=n−2 the interval count is direct, since Corollary 3 assumes k+s<n.",
+        "correspondence": {
+          "conclusion": "The maximum is attained and equals 2k−3. Every maximizing U is a cyclic interval, an admissible complement of a distance-two pair, or an alternating triple on the six-cycle, and each such set maximizes.",
+          "correspondence": "The frozen English and Chinese publication text agree in graph definition, size range, edge-count convention and all three equality cases. The Lean existential gives attainment and its universal conjunct includes the bound and an iff for the exact disjunction.",
+          "definitions": "The base graph is a cycle on residues. Its square joins distinct vertices at base distance at most two. The finite induced undirected edge set implements e(U).",
+          "hypotheses": "Exactly s=2, n≥6 and 3≤k≤n−2, with U a k-subset of the cycle residues. The Lean indices are n=m+6 and k.",
+          "reviewer": "site-review-YarcyxFzbom0cEb7pDmI-N0tAC0KYu1R4p6k0_LD4sw",
+          "scope": "This is the square specialization in the fixed TrureTuring dossier. The same research question also led to distinct cube and fourth-power entries, with different size conditions and equality cases.",
+          "source_statement": "Kristiyan Vasilev, arXiv:2601.06912v1 §1 p. 2, paragraph at #S1.p4.1, poses the general classification and gives U={1,3,5} for n=6,s=2,k=3. Theorem 1 on p. 1 establishes interval optimality. The proceedings version DOI 10.55630/mem.2026.55.078-084 has both on printed p. 79."
+        },
+        "dependencies": "Vasilev's Theorem 1, the explicit interval edge count, Mathlib cycle distances and finite undirected edge sets, and TrureTuring CycleSquareIsoperimetry.classification and .attains_bound at the pinned revision.",
+        "domains": "All natural m, natural k in the prescribed interval, and finite subsets of Fin (m+6), whose addition represents the residues modulo the cycle length.",
+        "evidence": {
+          "audit_sha256": "bdb691ea64a78fdde24b2ae9d38b9e360febc2d86d4041b616df0ca30480b15b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "985a625225f24064a780b8eabcb9a4e44e09ad299baea15dcebb7b213c9be60f"
+        },
+        "nonvacuity": "For every admissible pair the initial length-k interval attains the bound. At n=6 both exceptional shapes have witnesses at k=3 and k=4 respectively.",
+        "preparer": "site-publication-ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
+        "reviewer": "site-review-YarcyxFzbom0cEb7pDmI-N0tAC0KYu1R4p6k0_LD4sw",
+        "source_sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219",
+        "target_digest": "ea4ec54393c727006ecaccb723dcee48915672fe74390ac5edbc7ea0101c1172"
+      },
       "source": {
         "authors": [
           "Kristiyan Vasilev"
@@ -34,7 +58,7 @@
         "revision": "ce84816fe51f54cf2f1c4b0b748e1e3de020529c",
         "sha256": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "ea4ec54393c727006ecaccb723dcee48915672fe74390ac5edbc7ea0101c1172"
     }
   }

@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both k = 3 and k = n − 2 are included. At n = 6 the two sizes are 3 and 4.",
+      "clause": "size-range",
+      "conclusion": "The sharp maximum and the equality classification use these same size restrictions.",
+      "definitions": "The vertex type Fin (m + 6) has precisely n vertices. The subtraction n − 2 is exact in ℕ.",
+      "dependencies": "The Lean hypotheses use natural arithmetic and the finite cyclic vertex type.",
+      "hypotheses": "There are at least six vertices, at least three selected vertices and at least two omitted vertices.",
+      "nonvacuity": "Every n ≥ 6 admits k = 3, and a cyclic interval exists at each admissible size.",
+      "quantifiers": "Every integer pair in the stated range is represented uniquely by natural indices m = n − 6 and k.",
+      "scope_and_credit": "The fixed square range comes from the TrureTuring dossier. Vasilev poses the broader classification and explicitly discusses the six-cycle triple.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Distances across the residue wraparound obey the same rule. For n=6, antipodal vertices have distance 3.",
+      "clause": "square-adjacency",
+      "conclusion": "The graph is simple and undirected. Its edges join distinct vertices at cyclic distance 1 or 2.",
+      "definitions": "Fin (m+6) uses modular addition. Mathlib cycleGraph joins consecutive residues, and edist is the shortest path length for its connected cycle.",
+      "dependencies": "Mathlib CycleGraph and Metric supply the base graph and symmetric extended distance.",
+      "hypotheses": "The exponent is two and the size is at least six.",
+      "nonvacuity": "The residues 0 and 1 give an edge at every allowed n.",
+      "quantifiers": "For all vertex pairs x,y the definition is a conjunction equivalent to adjacency in the square.",
+      "scope_and_credit": "This instantiates the s-th power definition in Vasilev §1 with s=2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Each edge is counted once even if it crosses residue zero. No loops enter the count.",
+      "clause": "induced-edge-count",
+      "conclusion": "The natural number used in the bound and equality has exactly the intended edge-count meaning.",
+      "definitions": "SimpleGraph.induce restricts both endpoints to U. The undirected edgeFinset counts each edge once.",
+      "dependencies": "Mathlib Finite provides edgeFinset for the induced graph.",
+      "hypotheses": "U is a finite set of vertices of the fixed cycle square, with size k in the target.",
+      "nonvacuity": "Intervals of the allowed sizes contain edges of cyclic distance one and two.",
+      "quantifiers": "The edge count is defined for each finite set U. The claims quantify over U of cardinality k.",
+      "scope_and_credit": "This uses the internal-edge objective e(U) in Vasilev §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The interval contains k−1 edges of step one and k−2 edges of step two including at k=n−2, where the omitted arc prevents an extra edge across the ends.",
+      "clause": "maximum-attainment",
+      "conclusion": "The interval attains the natural number 2k−3.",
+      "definitions": "The witness may be the cyclic interval with initial residue 0 and length k.",
+      "dependencies": "Vasilev Theorem 1 gives interval optimality. The count follows directly, and the pinned attains_bound verifies it in Lean.",
+      "hypotheses": "The size range implies k≥3 and leaves at least two vertices outside the interval.",
+      "nonvacuity": "The interval is an explicit witness for each pair, including n=6,k=3.",
+      "quantifiers": "For every admissible m,k there exists a finite vertex set U of the prescribed size.",
+      "scope_and_credit": "Vasilev supplies interval optimality. Proceedings Remark 1 credits parallel work by Makai, Pasch, Petrova and Schiller in their range. TrureTuring formalizes attainment here.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=3 the bound is three. At k=n−2, Theorem 1 plus direct interval counting covers the endpoint independently of the strict inequality in Corollary 3.",
+      "clause": "maximum-upper-bound",
+      "conclusion": "All qualified sets have at most 2k−3 edges. The attainment clause makes this the maximum.",
+      "definitions": "The bound compares the induced undirected edge cardinality with the interval count.",
+      "dependencies": "Theorem 1 together with the interval count suffices. The pinned classification also proves the bound directly.",
+      "hypotheses": "The base cycle length is m+6 and 3≤k≤m+6−2.",
+      "nonvacuity": "Intervals attain the bound at every allowed size.",
+      "quantifiers": "For every admissible m,k and every finite vertex set U of size k.",
+      "scope_and_credit": "The maximum value is a consequence of Vasilev's Theorem 1 in the selected square range.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All three shapes occur within the range. The omitted-pair and alternating-triple conditions retain their explicit size restrictions.",
+      "clause": "equality-equivalence",
+      "conclusion": "Exactly the sets in the disjunction attain the maximum.",
+      "definitions": "The predicate is the disjunction of a cyclic interval, a distance-two omitted pair, and an alternating triple on the six-cycle.",
+      "dependencies": "The pinned classification proves the iff. The cyclic membership deficit 2k−e(U) counts the patterns 01, 001 and 011.",
+      "hypotheses": "The maximum is sharp in the stated square range.",
+      "nonvacuity": "At n=6,k=3 use {0,1,2} or {0,2,4}. For omitted-pair equality at n=6,k=4 use the complement of {0,2}.",
+      "quantifiers": "Every finite vertex set of size k is subject to both directions.",
+      "scope_and_credit": "The author poses the general classification in §1. The fixed TrureTuring result resolves the restricted square case.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Wraparound intervals and both endpoint sizes satisfy the same definition.",
+      "clause": "cyclic-interval",
+      "conclusion": "This branch expresses precisely a cyclic interval of length k.",
+      "definitions": "The offsets with value below U.card are exactly 0,…,k−1 and addition is modulo n.",
+      "dependencies": "The pinned interval_iff_b_eq_one equates intervals with one start of a selected run. Theorem 1 proves optimality of intervals.",
+      "hypotheses": "U has size k and is nonempty and proper.",
+      "nonvacuity": "The initial interval starting at 0 works for all m,k in the range.",
+      "quantifiers": "There exists a starting residue a and the membership test holds for every cyclic offset i.",
+      "scope_and_credit": "Vasilev proves that intervals maximize. TrureTuring places the interval case in an exhaustive classification.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "It applies at k=n−2 and, for example, the wraparound omitted pair {n−1,1}.",
+      "clause": "distance-two-omitted-pair",
+      "conclusion": "This branch expresses precisely the distance-two omitted-pair complements.",
+      "definitions": "Finset complement is taken in all residues. The two omitted vertices have distance exactly two in the base graph, which implies they are distinct.",
+      "dependencies": "Deficit three with two selected runs forces singleton zero runs and one singleton selected run. The pinned pair lemmas verify both directions.",
+      "hypotheses": "The branch explicitly includes U.card = m+6−2 and n≥6.",
+      "nonvacuity": "The complement of {0,2} realizes the branch for each n≥6.",
+      "quantifiers": "For a prescribed U of size n−2 there exist two omitted vertices.",
+      "scope_and_credit": "This additional equality case is proved by TrureTuring in the square specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The size and cycle conditions restrict the branch to n=6,k=3.",
+      "clause": "alternating-triple",
+      "conclusion": "Exactly the two alternating triples satisfy this branch.",
+      "definitions": "The translates of {0,2,4} modulo six are precisely the two alternating triples.",
+      "dependencies": "Deficit three with three selected runs forces every selected and omitted run to be a singleton. The pinned alternating lemmas prove both directions.",
+      "hypotheses": "The branch explicitly requires n=6 and U.card=3.",
+      "nonvacuity": "Taking a=0 or a=1 yields the two distinct sets.",
+      "quantifiers": "For a six-cycle triple this branch asserts existence of a starting residue a.",
+      "scope_and_credit": "Vasilev gives {1,3,5} as a maximizing example. Its translate and the exhaustive qualification at three runs are part of the TrureTuring result.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "985a625225f24064a780b8eabcb9a4e44e09ad299baea15dcebb7b213c9be60f",
+  "repository": "lean4human/L4H-20261208-115911-2458-VasilevCycleSquareInteriorMaximizers",
+  "reviewer_operation": "site-review-YarcyxFzbom0cEb7pDmI-N0tAC0KYu1R4p6k0_LD4sw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The full fixed preprint and the proceedings version ask one general equality classification, with the six-cycle example in that paragraph. The selected square range matches the TrureTuring problem dossier. Across the admissible sizes the manuscript and target jointly specify the cycle, the exact objective, an attaining set, a bound for every set, and both directions of the three equality cases. The pinned classification and attains_bound cover these entire quantifiers. The related interval results and the separately numbered cube and fourth-power subcases have distinct conclusions or domains.",
+  "source_digest": "e5714cb42fafd44260477d6aff409f2769373e2319e18aa2bf90ccbe07fff219",
+  "target_id": "proposition"
+}
